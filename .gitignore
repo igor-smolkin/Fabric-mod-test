@@ -1,0 +1,74 @@
+# Fabric Minecraft Mod .gitignore
+
+# Minecraft runtime and development files
+run/
+out/
+build/
+.gradle/
+.gradletasknamecache
+
+# Logs
+logs/
+*.log
+crash-reports/
+debug/
+
+# Minecraft saves and cache
+saves/
+*.lock
+local/
+versions/
+libraries/
+assets/
+
+# IDE files
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+*.swp
+*.swo
+.project
+.classpath
+.settings/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+*.jar
+!build/libs/
+build/libs/*-dev.jar
+build/libs/*-sources.jar
+
+# Gradle
+gradle/wrapper/gradle-wrapper.jar
+!gradle/wrapper/gradle-wrapper.properties
+
+# Fabric Loom
+.remapped/
+.idea/
+out/
+build/
+
+# Temporary files
+tmp/
+*.tmp
+*.temp
+
+# Native files
+*.dll
+*.so
+*.dylib
+
+# Documentation
+*.doc
+*.docx
+*.pdf
+
+# Compiled class files (keep but exclude from root)
+*.class
+!src/main/java/**/*.class
+!src/test/java/**/*.class

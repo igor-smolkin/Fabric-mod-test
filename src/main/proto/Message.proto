@@ -1,0 +1,6 @@
+syntax = "proto3";
+package com.example.proto;
+
+message Message {
+  string text = 1;
+}

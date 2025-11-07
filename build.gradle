@@ -1,0 +1,76 @@
+plugins {
+    id 'java'
+    id 'fabric-loom' version '1.12-SNAPSHOT' // version from gradle.properties
+    id 'com.google.protobuf' version '0.9.5'
+}
+
+group = 'com.ataraxii'
+version = '1.0-SNAPSHOT'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+    withSourcesJar()
+}
+
+repositories {
+    mavenCentral()
+    maven { url = "https://maven.fabricmc.net/" }
+}
+
+dependencies {
+    // versions from gradle.properties (https://fabricmc.net/develop)
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings "net.fabricmc:yarn:${project.yarn_mappings}"
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+
+    // protobuf 3 for serialization and deserialization
+    include(implementation("com.google.protobuf:protobuf-java:4.33.0"))
+
+    // hibernate orm
+    implementation 'org.hibernate.orm:hibernate-core:6.6.7.Final'
+    implementation 'net.bytebuddy:byte-buddy:1.14.18'
+
+    // postgresql driver
+    implementation 'org.postgresql:postgresql:42.7.3'
+
+    // connection pool
+    implementation 'com.zaxxer:HikariCP:5.1.0'
+}
+
+// command to generate proto file
+protobuf {
+    protoc {
+        artifact = "com.google.protobuf:protoc:4.33.0"
+    }
+    generateProtoTasks {
+        all().each { task ->
+            task.builtins {
+                java { }
+            }
+        }
+    }
+}
+
+// path to proto file
+sourceSets {
+    main {
+        java {
+            srcDirs 'build/generated/source/proto/main/java'
+        }
+    }
+}
+
+loom {
+    runs {
+        client {
+            client()
+            name "Minecraft Client"
+        }
+        server {
+            server()
+            name "Minecraft Server"
+        }
+    }
+}
